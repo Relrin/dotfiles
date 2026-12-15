@@ -1,33 +1,15 @@
--- Enable autoformat
-vim.g.autoformat = true                        
+-- Options are automatically loaded before lazy.nvim startup.
+-- LazyVim defaults: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
+-- Only the settings that differ from those defaults are listed here.
 
--- LazyVim root dir detection
--- Each entry can be:
--- * the name of a detector function like `lsp` or `cwd`
--- * a pattern or array of patterns like `.git` or `lua`.
--- * a function with signature `function(buf) -> string|string[]`
-vim.g.root_spec = { "lsp", { ".git", "lua" }, "cwd" }
+-- <space> is the leader key (LazyVim default), use it as the local leader as well
+vim.g.maplocalleader = " "
 
 local opt = vim.opt
 
-if vim.fn.has("nvim-0.10") == 1 then
-  opt.smoothscroll = true
-end
+opt.relativenumber = false -- absolute line numbers only
+opt.conceallevel = 3 -- fully hide the concealed markup (e.g. * for bold and italic)
 
--- Folding
-vim.opt.foldlevel = 99
-vim.opt.foldtext = "v:lua.require'util'.ui.foldtext()"
-
-if vim.fn.has("nvim-0.9.0") == 1 then
-  vim.opt.statuscolumn = [[%!v:lua.require'util'.ui.statuscolumn()]]
-end
-
--- HACK: causes freezes on <= 0.9, so only enable on >= 0.10 for now
-if vim.fn.has("nvim-0.10") == 1 then
-  vim.opt.foldmethod = "expr"
-  vim.opt.foldexpr = "v:lua.require'util'.ui.foldexpr()"
-else
-  vim.opt.foldmethod = "indent"
-end
-
-vim.o.formatexpr = "v:lua.require'util'.format.formatexpr()"
+-- Code editing
+opt.tabstop = 4 -- number of columns occupied by a tab
+opt.shiftwidth = 4 -- width for autoindents

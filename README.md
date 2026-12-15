@@ -44,27 +44,40 @@ mv ~/Downloads/dotfiles/vim/.vimrc ~/
 6) Restart VIM and get fun ;)
 
 ## How to install NeoVIM setting
-Mostly based on the configuration from the [LazyVim](https://github.com/LazyVim/LazyVim) repository, but with adjusted settings for my own needs. 
+Built on top of [LazyVim](https://github.com/LazyVim/LazyVim): LazyVim itself is pulled in as a plugin, so the `nvim` directory contains only my own settings and overrides for it (see `nvim/lua/config` and `nvim/lua/plugins`).
 
-1) Install NeoVIM itself. Follow the instruction descibed [here](https://github.com/neovim/neovim/wiki/Installing-Neovim)
+1) Install NeoVIM 0.11.2 or newer. Follow the instruction descibed [here](https://github.com/neovim/neovim/blob/master/INSTALL.md)
 
 2) Install [Nerd fonts](https://www.nerdfonts.com/). Just pick any that you like the most. I personally prefer to use Caskaydia Cove Nerd Font.
 
-3) Install [ripgrep](https://github.com/BurntSushi/ripgrep)
+3) Install [ripgrep](https://github.com/BurntSushi/ripgrep) and [fd](https://github.com/sharkdp/fd)
 
 4) Install [lazygit](https://github.com/jesseduffield/lazygit)
 
 5) Install latest Node.js (for LSP support).
 
-6) Clone my repository and copy all the files to the nvim directory:
+6) Make sure that `git`, `curl`, `tar` and a C compiler are available (required for building the Treesitter parsers). The `tree-sitter` CLI is installed automatically on the first run if it is missing.
+
+7) If you have used the previous version of these settings (or any other NeoVIM configuration), move it away first. The old files don't work with the new setup:
+```bash
+mv ~/.config/nvim{,.bak}
+mv ~/.local/share/nvim{,.bak}
+mv ~/.local/state/nvim{,.bak}
+mv ~/.cache/nvim{,.bak}
+```
+
+8) Clone my repository and copy all the files to the nvim directory:
 ```bash
 git clone https://github.com/Relrin/dotfiles.git ~/Downloads/dotfiles/
+mkdir -p ~/.config/nvim
 cp -r ~/Downloads/dotfiles/nvim/* ~/.config/nvim/
 ```
 
-7) Run NeoVIM. On the first run it will install the required dependencies automatically for you.  
+9) Run NeoVIM (just `nvim`, without opening a file) and wait until it finishes installing the plugins, tools and Treesitter parsers.
 
-8) Restart NeoVIM and get fun ;)
+10) Restart NeoVIM and get fun ;)
+
+Additional language support (LSP, formatters, linters, debuggers) can be enabled at any moment via the `:LazyExtras` command. Run `:checkhealth` or `:LazyHealth` if something doesn't work as expected.
 
 ## How to install Sublime Text settings
 
